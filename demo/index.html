@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WaMS live demo</title>
+<meta name="claude:search" content="Clickable mockup of a desktop app for sending WhatsApp campaigns. People click through the menu, the broadcast steps, inbox, auto-replies and a guided tutorial. Light green design with a dark option. All data is sample data and nothing is sent.">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="vendor/figtree.css">
+<style>
+body{margin:0}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{opacity:.35}}
+.spin{animation:turn .9s linear infinite}
+@media (prefers-reduced-motion:reduce){.spin{animation:breathe 1.6s ease-in-out infinite}}
+@keyframes nudge{50%{box-shadow:0 0 0 7px #FFD25E}}
+.next{animation:nudge 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.next{animation:none;outline:3px solid #FFD25E}}
+html[data-theme=dark]{--wawall:#0b0f0d;--wabar:#161b19;--wabub:#144d37;--wain:#1f2725;--washeet:#1f2725;--watext:#e6ebe8;--wameta:#a9c2b6;--walink:#3ddc84;--warule:#2f6a51;--watick:#53bdeb;--wamap:#33413b;--tut:#4A43A6;--tutbar:#2B2858;--tutbarink:#E4E1FF;--ink:#E8F0EB;--mut:#A9BCB1;--bg:#101714;--pane:#1A2420;--bor:#6B8175;--line:#2C3A33;--pri:#4CC38A;--onpri:#06281A;--link:#6FD6A3;--sel:#1F4D38;--soft:#202C27;--nav:#0C120F;--navink:#E8F0EB;--navact:#1F4D38;--navsub:#A9BCB1;--okb:#1E4A35;--okt:#B9F0D1;--wab:#54420F;--wat:#FFE3A1;--bab:#5C2420;--bat:#FFD0CA;--inb:#2C4470;--int:#D3E2FF;--c1:#F2C14E;--c2:#D8F3E4;--c3:#4CC38A;--c4:#2F7D5A;--c5:#E5695E;--c6:#33423A;--focus:#F2C14E;--scrim:rgba(0, 0, 0, 0.7);color-scheme:dark}
+@media (prefers-color-scheme:dark){html[data-theme=auto]{--wawall:#0b0f0d;--wabar:#161b19;--wabub:#144d37;--wain:#1f2725;--washeet:#1f2725;--watext:#e6ebe8;--wameta:#a9c2b6;--walink:#3ddc84;--warule:#2f6a51;--watick:#53bdeb;--wamap:#33413b;--tut:#4A43A6;--tutbar:#2B2858;--tutbarink:#E4E1FF;--ink:#E8F0EB;--mut:#A9BCB1;--bg:#101714;--pane:#1A2420;--bor:#6B8175;--line:#2C3A33;--pri:#4CC38A;--onpri:#06281A;--link:#6FD6A3;--sel:#1F4D38;--soft:#202C27;--nav:#0C120F;--navink:#E8F0EB;--navact:#1F4D38;--navsub:#A9BCB1;--okb:#1E4A35;--okt:#B9F0D1;--wab:#54420F;--wat:#FFE3A1;--bab:#5C2420;--bat:#FFD0CA;--inb:#2C4470;--int:#D3E2FF;--c1:#F2C14E;--c2:#D8F3E4;--c3:#4CC38A;--c4:#2F7D5A;--c5:#E5695E;--c6:#33423A;--focus:#F2C14E;--scrim:rgba(0, 0, 0, 0.7);color-scheme:dark}}
+a{color:var(--link, #0A6B42)}a:hover{color:var(--ink, #14261D)}
+:focus-visible{outline:3px solid var(--focus, #E0A100);outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0!important}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:4px 16px;background:#14261D;color:#fff;font:15px/1.4 Figtree,system-ui,sans-serif}
+#bar span{margin-right:auto}
+#bar button{min-height:36px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+#bar button[aria-pressed=true]{background:#2F5A45}
+</style>
+</head>
+<body>
+<div id="bar"><span>Clickable mockup with sample data. Nothing is sent.</span><button type="button" data-to="Activate">Licence key screen</button><button type="button" data-to="Accounts">Desktop app</button><button type="button" data-to="GiftStart">Start over</button></div>
+<div id="root"><p style="padding:24px;font-family:system-ui,sans-serif">Loading the mockup</p></div>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaMS, WhatsApp Marketing Suite</title>
+<meta name="description" content="A desktop app for WhatsApp campaigns on Windows, Mac and Linux. Send lists, buttons, polls and media, then answer every reply in one inbox. Try the live demo.">
+<meta name="theme-color" content="#0A4B30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34' fill='none' stroke-width='3'%3E%3Ccircle cx='17' cy='17' r='15' fill='%23fff' stroke='%23E0A100'/%3E%3Cpath stroke='%230A4B30' d='M8 13h18M8 21h18'/%3E%3Cpath stroke='%23E0A100' d='M13 17h13'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/figtree.css">
+<style>
+:root{--ink:#14261d;--mut:#4b6155;--page:#edf3ef;--pane:#fff;--pri:#0b7a4b;--deep:#0a4b30;--sel:#c9efd8;--line:#cbd8d0;--amber:#e0a100}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pane);color:var(--ink);font:18px/1.55 Figtree,system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.lede{font-size:20px;color:var(--mut);max-width:54ch}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:8px;background:var(--pri);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+.go:hover{background:var(--deep)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
+.top .go{min-height:44px;padding:0 18px;font-size:16px}
+.hero{background:var(--page);padding-bottom:88px}
+.hero .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,400px);gap:72px;align-items:center;padding-top:48px}
+.say{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.note{font-size:16px;color:var(--mut)}
+/* the chat */
+.chat{position:relative;border-radius:20px;background:#efeae2;overflow:hidden;box-shadow:0 0 0 1px var(--line);font:16px/1.4 system-ui,sans-serif;color:#111b21}
+.chat header{padding:14px 18px;background:#fff;font-weight:600}
+.chat header span{display:block;font-weight:400;font-size:14px;color:#4f5f57}
+.talk{min-height:460px;padding:20px 16px;display:flex;flex-direction:column;gap:12px}
+.b{max-width:300px;border-radius:12px;background:#d9fdd3;overflow:hidden}
+.b p{padding:10px 14px}
+.me{align-self:flex-end;border-bottom-right-radius:3px}
+.you{align-self:flex-start;background:#fff;border-bottom-left-radius:3px}
+.b small{display:block;font-size:13px;color:#4f5f57}
+.open{width:100%;min-height:46px;border:0;border-top:1px solid #b4dfae;background:none;color:#00704a;font:inherit;font-weight:600;cursor:pointer}
+.open::before{content:"";display:inline-block;width:16px;height:11px;margin-right:9px;background:repeating-linear-gradient(#00704a 0 2px,transparent 2px 4.5px)}
+.sheet,.lead{position:absolute;left:0;right:0;bottom:0}
+.sheet{background:#fff;padding:6px 18px 12px;border-top:1px solid var(--line)}
+.sheet h3{padding:12px 0 4px;font-size:16px}
+.sheet button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid #e6e6e0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sheet button::after{content:"";flex:none;width:18px;height:18px;border:2px solid #6b7c73;border-radius:50%}
+.sheet button:hover::after{border-color:#00704a;background:#d9fdd3}
+.sheet small{display:block;color:#4f5f57;font-size:14px}
+.lead{padding:14px 18px;background:var(--deep);color:#fff;font:16px/1.4 Figtree,system-ui,sans-serif}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .28s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}}
+/* sections */
+section{padding:96px 0}
+.steps{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:56px;align-items:start;margin-top:44px}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li button{width:100%;padding:18px 0 18px 18px;border:0;border-left:4px solid var(--line);background:none;color:var(--mut);font:inherit;text-align:left;cursor:pointer}
+.steps li button strong{display:block;color:var(--ink);font-size:21px}
+.steps li strong::before{counter-increment:s;content:counter(s) ". "}
+.steps li button[aria-pressed=true]{border-color:var(--pri);color:var(--ink)}
+.shot{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.inside{background:var(--page)}
+dl{margin:44px 0 0}
+dl div{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 56px;padding:22px 0;border-top:1px solid var(--line)}
+dt{font-weight:700;font-size:21px}
+dd{margin:0;max-width:68ch}
+.inside .shot{margin-top:56px}
+.care .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.care p+p{margin-top:16px}
+.end{background:var(--sel);padding:72px 0}
+.end .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+footer{padding:32px 0 48px;color:var(--mut);font-size:16px}
+@media (max-width:900px){body{font-size:17px}.wrap{padding:0 20px}.hero{padding-bottom:56px}.hero .cols,.steps,.care .cols{grid-template-columns:minmax(0,1fr);gap:40px}.hero .cols{padding-top:24px}section{padding:64px 0}dl div{grid-template-columns:minmax(0,1fr)}.chat{max-width:440px;width:100%}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+<div class="top"><a class="brand" href="#top" id="top"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke-width="3" aria-hidden="true"><circle cx="17" cy="17" r="15" stroke="#E0A100"/><path stroke="currentColor" d="M8 13h18M8 21h18"/><path stroke="#E0A100" d="M13 17h13"/></svg>WaMS</a><a class="go" href="demo/">Live Demo</a></div>
+<main class="cols">
+<div class="say"><h1>WhatsApp messages people answer with one tap</h1>
+<p class="lede">WaMS is a desktop app for Windows, Mac and Linux. Send lists, buttons, polls and media from your own WhatsApp numbers, and answer every reply in one inbox.</p>
+<a class="go" href="demo/">Live Demo</a>
+<p class="note">The demo runs in your browser with sample data. Nothing is sent. The app itself is still being built.</p></div>
+<div class="chat" aria-label="Example chat, try it">
+<header>Asha Verma<span>This is what your customer sees. Try it.</span></header>
+<div class="talk" id="talk"><div class="b me"><p>Hello Asha, our January offer is open. What would you like to know?</p><button class="open" type="button" id="open" aria-expanded="false" aria-controls="sheet">View options</button></div></div>
+<div class="sheet pop" id="sheet" hidden><h3>View options</h3>
+<button type="button" data-a="Here is our price list. Which pack suits you?" data-s="Interested"><span>Price list<small>All plans and packs</small></span></button>
+<button type="button" data-a="Sure. Which day works for you?" data-s="Interested"><span>Book a visit<small>Choose a day and time</small></span></button>
+<button type="button" data-a="Thank you. We will call you today." data-s="New"><span>Talk to us<small>We will call you back</small></span></button></div>
+<div class="lead pop" id="lead" role="status" hidden></div>
+</div></main></div></div>
+
+<section><div class="wrap"><h2>From a list of numbers to a sent campaign</h2>
+<div class="steps"><ol id="steps">
+<li><button type="button" aria-pressed="true" data-i="step1" data-t="Recipients step with pasted numbers"><strong>Recipients</strong>Paste numbers, upload Excel or CSV, or pick contact lists, leads, labels or groups.</button></li>
+<li><button type="button" aria-pressed="false" data-i="step2" data-t="Message step with a WhatsApp preview"><strong>Message</strong>Write it or choose a template, and see it as WhatsApp will show it.</button></li>
+<li><button type="button" aria-pressed="false" data-i="step3" data-t="Sending step with numbers and pace"><strong>Sending</strong>Choose which numbers send, how they take turns, and how long to wait.</button></li>
+<li><button type="button" aria-pressed="false" data-i="step4" data-t="Summary step before sending"><strong>Summary</strong>Check everything, send yourself a test, then start now or schedule it.</button></li></ol>
+<img class="shot" id="shot" src="img/step1.webp" width="1350" height="768" alt="Recipients step with pasted numbers"></div></div></section>
+
+<section class="inside"><div class="wrap"><h2>What is inside</h2>
+<dl><div><dt>Campaigns</dt><dd>See who received, read and replied. Pause, resume, schedule, and download the results.</dd></div>
+<div><dt>Inbox and auto-reply</dt><dd>All your numbers in one place, with saved replies, templates, and rules that answer common questions.</dd></div>
+<div><dt>Leads and contact lists</dt><dd>Move people from New to Won, tag them, and clean up messy names before you send.</dd></div>
+<div><dt>Finding numbers</dt><dd>Save members of your WhatsApp groups, or collect business details from Google Maps.</dd></div>
+<div><dt>Tools</dt><dd>Manage opt-outs, check which numbers are on WhatsApp, and warm up new numbers.</dd></div></dl>
+<img class="shot" src="img/inbox.webp" width="1350" height="768" loading="lazy" alt="Inbox with chats on the left and a conversation on the right"></div></section>
+
+<section class="care"><div class="wrap cols"><h2>Look after your number</h2><div><p>WhatsApp can restrict a number when many people block or report it. No app can remove that risk, and WaMS does not pretend to.</p><p>It helps you send with care: random waits, several numbers taking turns, and an opt-out that is respected in every campaign. Message only people who expect to hear from you.</p></div></div></section>
+
+<div class="end"><div class="wrap"><h2>Click through the whole app</h2><a class="go" href="demo/">Live Demo</a></div></div>
+<footer><div class="wrap">WaMS, WhatsApp Marketing Suite. An independent product, not affiliated with or endorsed by WhatsApp or Meta.</div></footer>
+<script>
+const $=(id)=>document.getElementById(id),talk=$('talk'),sheet=$('sheet'),open=$('open'),lead=$('lead');
+const show=(on)=>{sheet.hidden=!on;open.setAttribute('aria-expanded',on)};
+const say=(who,small,text)=>{const b=document.createElement('div'),p=document.createElement('p'),s=document.createElement('small');b.className='b pop '+who;s.textContent=small;p.append(s,text);b.append(p);talk.append(b)};
+open.onclick=()=>show(sheet.hidden);
+sheet.querySelectorAll('button').forEach((b)=>b.onclick=()=>{
+  const pick=b.querySelector('span').firstChild.textContent;show(false);
+  while(talk.children.length>1)talk.lastChild.remove();
+  say('you','Picked from your list',pick);say('me','Sent by auto-reply',b.dataset.a);
+  lead.textContent='In your inbox: Asha Verma picked "'+pick+'". Status: '+b.dataset.s+'.';lead.hidden=false;open.focus({preventScroll:true});
+});
+$('steps').querySelectorAll('button').forEach((b)=>b.onclick=()=>{
+  $('steps').querySelectorAll('button').forEach((x)=>x.setAttribute('aria-pressed',x===b));
+  $('shot').src='img/'+b.dataset.i+'.webp';$('shot').alt=b.dataset.t;
+});
+</script>
+</body>
+</html>
