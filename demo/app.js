@@ -7,7 +7,7 @@ const store = {
   removeItem(k) { delete memory[k]; try { window.localStorage.removeItem(k); } catch (e) {} },
 };
 const screens = {}, waiting = {}, h = React.createElement;
-const NAMES = { class: 'className', onclick: 'onClick', onchange: 'onChange', ondragstart: 'onDragStart', ondragend: 'onDragEnd', ondragover: 'onDragOver', ondrop: 'onDrop', maxlength: 'maxLength', readonly: 'readOnly', inputmode: 'inputMode' };
+const NAMES = { class: 'className', onclick: 'onClick', onchange: 'onChange', onkeydown: 'onKeyDown', ondragstart: 'onDragStart', ondragend: 'onDragEnd', ondragover: 'onDragOver', ondrop: 'onDrop', maxlength: 'maxLength', readonly: 'readOnly', inputmode: 'inputMode' };
 const TABLE = /<(\/?)(table|thead|tbody|tr|th|td)(?=[\s>])/g;
 
 const look = (scope, path) => path.split('.').reduce((v, k) => (v == null ? v : v[k]), scope);
@@ -17,7 +17,8 @@ const fill = (text, scope) => {
 };
 const toStyle = (css) => Object.fromEntries(css.split(';').map((d) => {
   const i = d.indexOf(':');
-  return i < 0 ? null : [d.slice(0, i).trim().replace(/-(\w)/g, (_, c) => c.toUpperCase()), d.slice(i + 1).trim()];
+  const k = d.slice(0, i).trim();
+  return i < 0 ? null : [k.startsWith('--') ? k : k.replace(/-(\w)/g, (_, c) => c.toUpperCase()), d.slice(i + 1).trim()];
 }).filter(Boolean));
 
 function draw(node, scope, key) {
@@ -79,7 +80,7 @@ async function go(name) {
 const asked = () => { const m = location.hash.match(/^#view-([A-Za-z]+)$/); return m ? m[1] : store.getItem('wams-tour') ? 'Accounts' : 'GiftStart'; };
 window.addEventListener('hashchange', () => { if (asked() !== shown) go(asked()); });
 document.querySelectorAll('#bar button').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.to === 'GiftStart') ['wams-tour', 'wams-go', 'wams-loaded', 'wams-boot', 'wams-hidegroups'].forEach((k) => store.removeItem(k));
+  if (b.dataset.to === 'GiftStart') ['wams-tour', 'wams-go', 'wams-loaded', 'wams-boot', 'wams-hidegroups', 'wams-gifts'].forEach((k) => store.removeItem(k));
   go(b.dataset.to);
 }));
 store.getItem('wams-tour') ? store.setItem('wams-boot', '1') : store.removeItem('wams-boot');

@@ -12,6 +12,10 @@ body{margin:0}
 @keyframes breathe{50%{opacity:.35}}
 .spin{animation:turn .9s linear infinite}
 @media (prefers-reduced-motion:reduce){.spin{animation:breathe 1.6s ease-in-out infinite}}
+@keyframes fall{0%{transform:translate3d(0,-12vh,0) rotate(0)}100%{transform:translate3d(var(--dx),112vh,0) rotate(var(--spin))}}
+.bit{animation:fall var(--time) cubic-bezier(.25,.5,.6,1) var(--late) both}
+@media (prefers-reduced-motion:reduce){.bit{display:none}}
+.tip::after{content:"";position:absolute;inset:-9px}
 @keyframes nudge{50%{box-shadow:0 0 0 7px #FFD25E}}
 .next{animation:nudge 1.8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.next{animation:none;outline:3px solid #FFD25E}}
